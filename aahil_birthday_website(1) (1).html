@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b22">
+<title>Happy Birthday, Aahil ✨</title>
+<style>
+  :root { --gold:#ffe4a3; --pink:#ffb8d2; --ink:#090b22; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#fff;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(ellipse at 50% 15%, #27305e 0%, #111633 38%, #080a1d 78%);
+  }
+  #stars { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  .aurora { position:fixed; width:55vw; height:55vw; border-radius:50%; filter:blur(75px); opacity:.16; pointer-events:none; z-index:0; }
+  .a1 { background:#9b6cff; top:-25vw; left:-15vw; }
+  .a2 { background:#ff82b6; bottom:-30vw; right:-15vw; }
+  main { position:relative; z-index:1; width:min(900px,92%); margin:auto; padding:55px 0 70px; text-align:center; }
+  .eyebrow { letter-spacing:.32em; text-transform:uppercase; color:var(--gold); font:600 11px Arial,sans-serif; }
+  h1 { margin:18px 0 8px; font-size:clamp(48px,10vw,92px); line-height:.98; font-weight:normal; text-shadow:0 0 28px #f9d58c66; }
+  h1 span { color:var(--gold); font-style:italic; }
+  .subtitle { color:#d9d9ed; font:15px/1.7 Arial,sans-serif; max-width:540px; margin:18px auto 0; }
+  .orb { width:190px; height:190px; margin:35px auto 26px; border-radius:50%; display:grid; place-items:center; position:relative;
+    background:radial-gradient(circle at 35% 30%,#fff6d9,#f8c9e0 22%,#a68ee8 53%,#3e477f 75%);
+    box-shadow:0 0 35px #f4c6e877,0 0 90px #9b8aff55,inset -15px -18px 35px #26245b88;
+    animation:float 4s ease-in-out infinite; }
+  .orb:before,.orb:after { content:""; position:absolute; border:1px solid #ffe9bb88; border-radius:50%; inset:-13px; transform:rotate(-24deg) scaleY(.38); }
+  .orb:after { inset:-24px; transform:rotate(35deg) scaleY(.28); border-color:#cfc3ff77; }
+  .orb span { font-size:75px; filter:drop-shadow(0 7px 12px #25204466); }
+  @keyframes float { 50% { transform:translateY(-12px); } }
+  .card { margin:30px auto 0; padding:30px clamp(20px,5vw,48px); max-width:680px; border:1px solid #ffffff27; border-radius:26px;
+    background:linear-gradient(145deg,#ffffff12,#ffffff06); backdrop-filter:blur(12px); box-shadow:0 20px 70px #0004; }
+  .card h2 { color:var(--gold); font-size:clamp(25px,5vw,36px); font-weight:normal; margin:0 0 14px; }
+  .card p { color:#e5e5f1; font:15px/1.9 Arial,sans-serif; margin:0; }
+  button { cursor:pointer; border:0; border-radius:999px; padding:15px 25px; margin-top:25px; color:#211a35;
+    background:linear-gradient(100deg,#ffe8ad,#ffbfd9); font:700 13px Arial,sans-serif; letter-spacing:.04em;
+    box-shadow:0 8px 28px #ffcfdf44; transition:transform .2s, box-shadow .2s; }
+  button:hover { transform:translateY(-3px) scale(1.02); box-shadow:0 12px 35px #ffcfdf77; }
+  #surprise { display:none; margin-top:22px; animation:reveal .8s ease both; }
+  #surprise.show { display:block; }
+  @keyframes reveal { from {opacity:0; transform:translateY(14px)} to {opacity:1; transform:translateY(0)} }
+  .wish { color:#fff0c9; font-size:clamp(20px,4vw,27px); line-height:1.55; font-style:italic; }
+  .signature { color:var(--pink); margin-top:17px; font:13px Arial,sans-serif; letter-spacing:.12em; }
+  .footer { color:#9fa3c4; font:11px Arial,sans-serif; letter-spacing:.18em; margin-top:42px; }
+  .sparkle { position:fixed; z-index:3; pointer-events:none; animation:burst 1.4s ease-out forwards; }
+  @keyframes burst { 0%{opacity:0;transform:translateY(0) scale(.4)} 20%{opacity:1} 100%{opacity:0;transform:translateY(-110px) scale(1.4)} }
+  @media(max-width:520px){ main{padding-top:42px}.orb{width:155px;height:155px}.orb span{font-size:62px}.card{padding:25px 20px} }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="aurora a1"></div><div class="aurora a2"></div>
+<main>
+  <div class="eyebrow">A little universe made for you</div>
+  <h1>Happy Birthday,<br><span>Aahil</span> ✨</h1>
+  <p class="subtitle">Tonight, the stars are shining a little brighter — because it's your day.</p>
+  <div class="orb" aria-label="A glowing magical birthday moon"><span>🌙</span></div>
+
+  <section class="card">
+    <h2>To an amazing best friend</h2>
+    <p>Some people make ordinary days feel special just by being part of them. Here's to more laughs, unforgettable memories, big dreams, and countless adventures ahead. You deserve all the happiness this universe can offer.</p>
+    <button id="revealBtn">OPEN YOUR LITTLE SURPRISE ✦</button>
+    <div id="surprise" aria-live="polite">
+      <p class="wish">“May this new chapter bring you beautiful surprises, fearless adventures, and a thousand reasons to smile. Keep being wonderfully you, Aahil. The best is yet to come!”</p>
+      <div class="signature">— YOUR BEST FRIEND 💫</div>
+    </div>
+  </section>
+  <div class="footer">MADE WITH FRIENDSHIP & A LITTLE MAGIC</div>
+</main>
+<script>
+  // Soft twinkling star field
+  const canvas = document.getElementById('stars'), ctx = canvas.getContext('2d');
+  let stars = [];
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr;
+    canvas.style.width = innerWidth+'px'; canvas.style.height = innerHeight+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars = Array.from({length:Math.min(170, Math.floor(innerWidth/5))},()=>({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.25,
+      a:Math.random()*.65+.2,s:Math.random()*.012+.003
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for(const p of stars){ p.a += (Math.random()-.5)*p.s; p.a=Math.max(.12,Math.min(.95,p.a));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,239,205,${p.a})`;ctx.fill(); }
+    requestAnimationFrame(draw);
+  }
+  resize(); draw(); addEventListener('resize',resize);
+
+  const btn=document.getElementById('revealBtn'), surprise=document.getElementById('surprise');
+  btn.addEventListener('click',()=>{
+    surprise.classList.add('show'); btn.textContent='A LITTLE MORE MAGIC ✦';
+    for(let i=0;i<24;i++){
+      const s=document.createElement('span');s.className='sparkle';s.textContent=['✦','✨','💫','★'][i%4];
+      s.style.left=(10+Math.random()*80)+'vw';s.style.top=(45+Math.random()*35)+'vh';
+      s.style.fontSize=(12+Math.random()*20)+'px';document.body.appendChild(s);
+      setTimeout(()=>s.remove(),1500);
+    }
+    btn.disabled=true;btn.style.opacity='.75';
+  });
+</script>
+</body>
+</html>
